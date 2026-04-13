@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bliss Nails & Beauty | Centro de Estética en Zaragoza</title>
+    <meta name="description" content="Centro de estética en Zaragoza. Manicura, pedicura y tratamientos de belleza. Reserva online en Bliss Nails & Beauty.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bliss: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#A67C6B', // Color principal - Taupe / Rose Brown
+                            600: '#8A6354',
+                            700: '#6d4a3e',
+                            800: '#54382e',
+                            900: '#3c261e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .page-section { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .page-section.active { display: block; opacity: 1; }
+        .hero-pattern {
+            background-color: #fdf8f6;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='#eaddd7' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-bliss-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Barra Superior -->
+    <div class="bg-bliss-900 text-bliss-50 py-2 px-4 text-xs sm:text-sm text-center flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-6">
+        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-bliss-300"></i> C. de la Corona de Aragón, 51, 50009 Zaragoza</div>
+        <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-bliss-300"></i> 627 21 95 73</div>
+        <div class="flex items-center gap-2 text-yellow-400 font-bold"><i data-lucide="star" class="w-4 h-4 fill-current"></i> 4,9/5 (40 Reseñas)</div>
+    </div>
+
+    <!-- Cabecera / Navegación -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-bliss-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigate('home')">
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-bliss-800 tracking-tight">Bliss <span class="text-bliss-500 font-light italic">Nails & Beauty</span></h1>
+                </div>
+                
+                <!-- Navegación Escritorio -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#" onclick="navigate('home')" class="text-gray-600 hover:text-bliss-600 font-medium transition">Inicio</a>
+                    <a href="#" onclick="navigate('services')" class="text-gray-600 hover:text-bliss-600 font-medium transition">Servicios</a>
+                    <a href="#" onclick="navigate('contact')" class="text-gray-600 hover:text-bliss-600 font-medium transition">Contacto</a>
+                    <a href="https://blisszgz.booksy.com" target="_blank" class="bg-bliss-500 hover:bg-bliss-600 text-white px-6 py-2.5 rounded-full font-medium transition shadow-md flex items-center gap-2">
+                        <i data-lucide="calendar-clock" class="w-4 h-4"></i> Reservar Online
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-bliss-600 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-bliss-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1 text-center">
+                <a href="#" onclick="navigate('home'); toggleMobileMenu()" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-bliss-600 hover:bg-bliss-50 rounded-md">Inicio</a>
+                <a href="#" onclick="navigate('services'); toggleMobileMenu()" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-bliss-600 hover:bg-bliss-50 rounded-md">Servicios</a>
+                <a href="#" onclick="navigate('contact'); toggleMobileMenu()" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-bliss-600 hover:bg-bliss-50 rounded-md">Contacto</a>
+                <a href="https://blisszgz.booksy.com" target="_blank" class="mt-4 block bg-bliss-500 text-white px-3 py-3 rounded-md font-medium mx-4">Reservar en Booksy</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ÁREA DE CONTENIDO PRINCIPAL -->
+    <main class="flex-grow">
+        
+        <!-- PÁGINA: INICIO -->
+        <section id="home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative bg-bliss-100 hero-pattern overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2 text-center lg:text-left z-10">
+                        <span class="text-bliss-600 uppercase tracking-widest text-sm font-bold mb-4 block">Experiencia de Bienestar</span>
+                        <h2 class="font-serif text-4xl lg:text-6xl text-bliss-900 font-bold leading-tight mb-6">
+                            Realza tu <span class="text-bliss-500 italic">belleza</span> natural
+                        </h2>
+                        <p class="text-lg text-gray-700 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                            Especialistas en manicura, pedicura y estética avanzada. En Bliss Nails & Beauty combinamos técnica y relax en el centro de Zaragoza.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="https://blisszgz.booksy.com" target="_blank" class="bg-bliss-600 hover:bg-bliss-700 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                                <i data-lucide="mouse-pointer-click" class="w-5 h-5"></i> Cita Previa Online
+                            </a>
+                            <a href="#" onclick="navigate('services')" class="bg-white border border-bliss-200 hover:border-bliss-400 text-bliss-800 px-8 py-4 rounded-full font-bold text-lg shadow-sm transition flex items-center justify-center">
+                                Ver Servicios
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 w-full max-w-lg relative">
+                        <div class="absolute -inset-4 bg-bliss-300 rounded-[3rem] blur-2xl opacity-20"></div>
+                        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&q=80&w=1200" alt="Detalle de manos cuidadas con manicura" class="relative rounded-[2.5rem] shadow-2xl object-cover h-[450px] lg:h-[550px] w-full border-8 border-white">
+                        
+                        <!-- Flotante con dato de interés -->
+                        <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-bliss-100 hidden sm:block">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-bliss-100 p-2 rounded-lg text-bliss-600">
+                                    <i data-lucide="award" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 font-bold uppercase">Calidad</p>
+                                    <p class="text-sm font-serif font-bold text-bliss-900">Productos Top</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Puntos Clave -->
+            <div class="bg-white py-16 border-b border-gray-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6 rounded-2xl bg-bliss-50 hover:shadow-md transition border border-transparent hover:border-bliss-100">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center text-bliss-500 mb-4 shadow-sm">
+                            <i data-lucide="sparkles" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-bliss-800 mb-2">Tratamientos Premium</h3>
+                        <p class="text-gray-600">Resultados duraderos utilizando exclusivamente las mejores marcas del mercado.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-bliss-50 hover:shadow-md transition border border-transparent hover:border-bliss-100">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center text-bliss-500 mb-4 shadow-sm">
+                            <i data-lucide="heart-handshake" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-bliss-800 mb-2">Atención Personalizada</h3>
+                        <p class="text-gray-600">Escuchamos tus necesidades para ofrecerte el tratamiento que mejor se adapte a ti.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-bliss-50 hover:shadow-md transition border border-transparent hover:border-bliss-100">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center text-bliss-500 mb-4 shadow-sm">
+                            <i data-lucide="star" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-bliss-800 mb-2">Experiencia de Cliente</h3>
+                        <p class="text-gray-600">Un ambiente relajado diseñado para que desconectes mientras te cuidamos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA: SERVICIOS -->
+        <section id="services" class="page-section bg-white py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-4xl lg:text-5xl text-bliss-900 font-bold mb-4">Nuestros Servicios</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Excelencia en cada detalle. Explora nuestra selección de cuidados profesionales.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Servicio 1 -->
+                    <div class="group cursor-pointer">
+                        <div class="overflow-hidden rounded-2xl mb-4 aspect-[4/3] border border-bliss-50 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&q=80&w=800" alt="Manicura profesional de uñas" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-bliss-800 mb-2">Manicura & Decoración</h3>
+                        <p class="text-gray-600 mb-4">Desde esmaltado básico hasta elaborados diseños de Nail Art y uñas de gel duraderas.</p>
+                    </div>
+                    <!-- Servicio 2 -->
+                    <div class="group cursor-pointer">
+                        <div class="overflow-hidden rounded-2xl mb-4 aspect-[4/3] border border-bliss-50 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&q=80&w=800" alt="Pedicura Spa en el centro" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-bliss-800 mb-2">Pedicura Completa</h3>
+                        <p class="text-gray-600 mb-4">Tratamiento integral para la salud y belleza de tus pies con los mejores productos hidratantes.</p>
+                    </div>
+                    <!-- Servicio 3 -->
+                    <div class="group cursor-pointer">
+                        <div class="overflow-hidden rounded-2xl mb-4 aspect-[4/3] border border-bliss-50 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&q=80&w=800" alt="Cuidado de mirada y estética facial" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-bliss-800 mb-2">Mirada & Facial</h3>
+                        <p class="text-gray-600 mb-4">Lifting de pestañas, diseño de cejas y limpiezas faciales para iluminar tu rostro.</p>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center bg-bliss-50 p-8 rounded-2xl border border-bliss-100 shadow-inner">
+                    <h4 class="text-xl font-bold text-bliss-900 mb-4">¿Quieres ver todos los precios?</h4>
+                    <p class="mb-6 text-gray-600">Nuestra carta completa está disponible online para que elijas el tratamiento perfecto para ti.</p>
+                    <a href="https://blisszgz.booksy.com" target="_blank" class="inline-flex items-center gap-2 bg-bliss-800 hover:bg-bliss-900 text-white px-8 py-3 rounded-full font-medium transition shadow-md">
+                        Ver catálogo en Booksy <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA: CONTACTO -->
+        <section id="contact" class="page-section py-16 lg:py-24 bg-bliss-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col lg:flex-row border border-bliss-100">
+                    <!-- Información Izquierda -->
+                    <div class="lg:w-1/2 p-10 lg:p-16 bg-bliss-800 text-white flex flex-col justify-center">
+                        <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-8">Visita nuestro centro</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-bliss-300 mt-1 flex-shrink-0"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Ubicación</h4>
+                                    <p class="text-bliss-100">C. de la Corona de Aragón, 51<br>50009 Zaragoza</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <i data-lucide="phone" class="w-6 h-6 text-bliss-300 mt-1 flex-shrink-0"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Teléfono</h4>
+                                    <p class="text-bliss-100 text-xl font-bold">627 21 95 73</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <i data-lucide="clock" class="w-6 h-6 text-bliss-300 mt-1 flex-shrink-0"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Horario de Apertura</h4>
+                                    <p class="text-bliss-100">Lunes a Viernes: 10:00 - 19:00</p>
+                                    <p class="text-bliss-100 text-sm opacity-70 mt-1 italic">Atención personalizada con cita previa</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 pt-8 border-t border-bliss-600">
+                            <a href="https://blisszgz.booksy.com" target="_blank" class="w-full block text-center bg-white text-bliss-900 hover:bg-bliss-50 px-6 py-4 rounded-xl font-bold text-lg transition shadow-lg">
+                                Reservar Cita Online
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Imagen Derecha (Actualizada para Legibilidad) -->
+                    <div class="lg:w-1/2 min-h-[450px] relative overflow-hidden flex items-center justify-center">
+                        <!-- Imagen de fondo: Un entorno de estética limpio y legible -->
+                        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&q=80&w=1200" alt="Puesto de manicura limpio y profesional" class="absolute inset-0 w-full h-full object-cover">
+                        
+                        <!-- Overlay suave para mejorar contraste y legibilidad -->
+                        <div class="absolute inset-0 bg-stone-100/40 backdrop-blur-[2px]"></div>
+                        
+                        <!-- Botón y elemento de navegación resaltado -->
+                        <div class="relative z-10 w-full max-w-sm px-6">
+                            <div class="bg-white/90 p-8 rounded-2xl shadow-2xl border border-white text-center">
+                                <div class="w-16 h-16 bg-bliss-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i data-lucide="navigation" class="w-8 h-8 text-bliss-600"></i>
+                                </div>
+                                <h3 class="text-bliss-900 font-bold text-xl mb-2 italic font-serif">¿Cómo encontrarnos?</h3>
+                                <p class="text-gray-600 text-sm mb-6 leading-relaxed">Estamos situados en una zona accesible de Zaragoza, listos para recibirte.</p>
+                                <a href="https://maps.google.com/?q=C.+de+la+Corona+de+Aragón,+51,+50009+Zaragoza" target="_blank" class="flex items-center justify-center gap-2 bg-bliss-800 hover:bg-black text-white px-6 py-3.5 rounded-xl font-bold transition shadow-md w-full">
+                                    Abrir en Google Maps <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINAS LEGALES -->
+        <section id="aviso-legal" class="page-section bg-white py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-stone text-left">
+                <h1 class="font-serif text-3xl font-bold text-bliss-900 mb-8 border-b pb-4">Aviso Legal</h1>
+                <h3 class="text-xl font-bold mt-6 mb-2 text-bliss-800">1. Identidad del titular</h3>
+                <p class="text-gray-700">En virtud de lo establecido en la LSSICE, se informa que la titularidad del sitio web corresponde a <strong>Bliss Nails & Beauty</strong>, con sede en C. de la Corona de Aragón, 51, 50009 Zaragoza. Teléfono: 627 21 95 73.</p>
+                <h3 class="text-xl font-bold mt-6 mb-2 text-bliss-800">2. Condiciones de uso</h3>
+                <p class="text-gray-700">El acceso a este sitio web es libre y gratuito para el usuario. El uso de la web implica la aceptación de estas condiciones.</p>
+            </div>
+        </section>
+
+        <section id="politica-privacidad" class="page-section bg-white py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-stone text-left">
+                <h1 class="font-serif text-3xl font-bold text-bliss-900 mb-8 border-b pb-4">Política de Privacidad</h1>
+                <p class="text-gray-700">De acuerdo con el RGPD, le informamos que sus datos personales serán tratados por Bliss Nails & Beauty con la finalidad exclusiva de gestionar sus citas y responder a sus solicitudes. Sus datos no serán cedidos a terceros salvo obligación legal o para la prestación del servicio técnico de reservas (Booksy).</p>
+            </div>
+        </section>
+
+        <section id="politica-cookies" class="page-section bg-white py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-stone text-left">
+                <h1 class="font-serif text-3xl font-bold text-bliss-900 mb-8 border-b pb-4">Política de Cookies</h1>
+                <p class="text-gray-700">Utilizamos cookies técnicas y analíticas para mejorar su experiencia de usuario. Las cookies técnicas son necesarias para el funcionamiento del sitio. Las analíticas se utilizan de forma anónima para conocer el tráfico de la web.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-stone-900 text-stone-300 py-12 lg:py-16 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="col-span-1 md:col-span-1 text-left">
+                    <h2 class="font-serif text-2xl font-bold text-white mb-4">Bliss <span class="font-light italic text-bliss-400">Nails & Beauty</span></h2>
+                    <p class="text-sm text-stone-400 mb-4">Tu rincón de belleza en Zaragoza. Especialistas en realzar tu esencia natural.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-stone-400 hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-stone-400 hover:text-white transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-span-1 text-left">
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Información</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-0.5 text-bliss-500"></i> C. de la Corona de Aragón, 51<br>50009 Zaragoza</li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-bliss-500"></i> 627 21 95 73</li>
+                    </ul>
+                </div>
+
+                <div class="col-span-1 text-left">
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Navegación</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="navigate('home')" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#" onclick="navigate('services')" class="hover:text-white transition">Servicios</a></li>
+                        <li><a href="https://blisszgz.booksy.com" target="_blank" class="hover:text-white transition">Booksy Online</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-1 text-left">
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="navigate('aviso-legal')" class="hover:text-white transition underline-offset-4 hover:underline">Aviso Legal</a></li>
+                        <li><a href="#" onclick="navigate('politica-privacidad')" class="hover:text-white transition underline-offset-4 hover:underline">Privacidad</a></li>
+                        <li><a href="#" onclick="navigate('politica-cookies')" class="hover:text-white transition underline-offset-4 hover:underline">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-800 mt-12 pt-8 text-sm text-center flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 Bliss Nails & Beauty. Zaragoza.</p>
+                <div class="flex items-center gap-2 text-yellow-500">
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <span class="text-stone-400 ml-1">4.9/5 valoración media</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BANNER DE COOKIES -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-stone-900 border-t border-stone-700 shadow-2xl z-50 transform translate-y-full transition-transform duration-500 ease-in-out">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="text-stone-300 text-sm lg:pr-10 text-center lg:text-left">
+                <p class="mb-2"><strong class="text-white text-base">Cuidado de sus datos</strong></p>
+                Utilizamos cookies propias y de terceros para optimizar su navegación. Al continuar, acepta nuestra 
+                <a href="#" onclick="navigate('politica-cookies'); hideCookieBanner();" class="text-bliss-400 hover:text-bliss-300 underline font-medium">Política de Cookies</a>.
+            </div>
+            <div class="flex flex-shrink-0 gap-3">
+                <button onclick="acceptCookies()" class="bg-bliss-500 hover:bg-bliss-600 text-white px-5 py-2 rounded-lg text-sm font-medium transition">
+                    Aceptar
+                </button>
+                <button onclick="rejectCookies()" class="bg-transparent border border-stone-500 text-stone-300 hover:text-white hover:border-white px-5 py-2 rounded-lg text-sm font-medium transition">
+                    Configurar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        function navigate(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                setTimeout(() => {
+                    if(!page.classList.contains('active')) page.style.display = 'none';
+                }, 300);
+            });
+
+            const targetPage = document.getElementById(pageId);
+            if(targetPage) {
+                targetPage.style.display = 'block';
+                setTimeout(() => {
+                    targetPage.classList.add('active');
+                }, 10);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        function toggleMobileMenu() {
+            menu.classList.toggle('hidden');
+        }
+        if (btn) btn.addEventListener('click', toggleMobileMenu);
+
+        const cookieBanner = document.getElementById('cookie-banner');
+        function showCookieBanner() {
+            if (cookieBanner && !localStorage.getItem('bliss_cookie_v1')) {
+                setTimeout(() => {
+                    cookieBanner.classList.remove('translate-y-full');
+                }, 1000);
+            }
+        }
+        function hideCookieBanner() {
+            if (cookieBanner) cookieBanner.classList.add('translate-y-full');
+        }
+        function acceptCookies() {
+            localStorage.setItem('bliss_cookie_v1', 'true');
+            hideCookieBanner();
+        }
+        function rejectCookies() {
+            localStorage.setItem('bliss_cookie_v1', 'false');
+            hideCookieBanner();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            navigate('home');
+            showCookieBanner();
+        });
+    </script>
+</body>
+</html>
